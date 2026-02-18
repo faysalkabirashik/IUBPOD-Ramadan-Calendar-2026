@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite'
-import path from 'path'
+// import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 
@@ -10,10 +10,15 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  resolve: {
+  // resolve: {
+  //   alias: {
+  //     // Alias @ to the src directory
+  //     '@': path.resolve(__dirname, './src'),
+  //   },
+  // },
+    resolve: {
     alias: {
-      // Alias @ to the src directory
-      '@': path.resolve(__dirname, './src'),
+      '@': '/src',
     },
   },
 
@@ -23,7 +28,7 @@ export default defineConfig({
   // GitHub Pages deployment configuration
   // If deploying to https://<USERNAME>.github.io/<REPO>/, set base to '/<REPO>/'
   // If deploying to https://<USERNAME>.github.io/, set base to '/'
-  base: './', // Use relative paths for assets - works for both scenarios
+  base: '/IUBPOD-Ramadan-Calendar-2026/', // Use relative paths for assets - works for both scenarios
 
   build: {
     outDir: 'dist',
