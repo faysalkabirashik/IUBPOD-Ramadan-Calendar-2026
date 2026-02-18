@@ -1,4 +1,4 @@
-const logo = "./public/assets/logo.png";
+const logo = "/logo.png";
 import { useRef, forwardRef, useImperativeHandle } from "react";
 
 const firstAshra = [
