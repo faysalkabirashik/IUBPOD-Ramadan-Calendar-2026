@@ -1,4 +1,6 @@
-const logo = "./public/assets/logo.png";
+// const logo = "/logo.png";
+const logo = import.meta.env.BASE_URL + "logo.png";
+
 import { useRef, forwardRef, useImperativeHandle } from "react";
 
 const firstAshra = [
