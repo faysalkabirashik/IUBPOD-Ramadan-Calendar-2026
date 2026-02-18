@@ -19,13 +19,17 @@ export default function App() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
+  // const handleDownload = () => {
+  //   if (isMobile) {
+  //     mobileCalendarRef.current?.downloadPNG();
+  //   } else {
+  //     desktopCalendarRef.current?.downloadPNG();
+  //   }
+  // };
   const handleDownload = () => {
-    if (isMobile) {
-      mobileCalendarRef.current?.downloadPNG();
-    } else {
-      desktopCalendarRef.current?.downloadPNG();
-    }
-  };
+  desktopCalendarRef.current?.downloadPNG();
+};
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 pb-24">
@@ -45,15 +49,16 @@ export default function App() {
 
         {/* Calendar Display - Responsive */}
         <div className="flex justify-center w-full px-4">
-          {/* Desktop version - hidden on mobile */}
-          <div className="hidden lg:block">
-            <RamadanCalendar ref={desktopCalendarRef} />
-          </div>
+{/* Desktop version - always rendered (hidden visually on mobile) */}
+<div className="absolute -left-[9999px] lg:static lg:block">
+  <RamadanCalendar ref={desktopCalendarRef} />
+</div>
 
-          {/* Mobile version - shown on mobile, hidden on desktop */}
-          <div className="block lg:hidden">
-            <RamadanCalendarMobile ref={mobileCalendarRef} />
-          </div>
+{/* Mobile version - visible only on mobile */}
+<div className="block lg:hidden">
+  <RamadanCalendarMobile ref={mobileCalendarRef} />
+</div>
+
         </div>
       </div>
 
